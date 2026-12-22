@@ -5,15 +5,15 @@ import './LightboxModal.css';
 export default function LightboxModal({ item, onClose }) {
   useEffect(() => {
     if (!item) return undefined;
-    const handleKey = (e) => {
+    const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
-    window.addEventListener('keydown', handleKey);
-    const prevOverflow = document.body.style.overflow;
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      window.removeEventListener('keydown', handleKey);
-      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
     };
   }, [item, onClose]);
 
@@ -30,10 +30,10 @@ export default function LightboxModal({ item, onClose }) {
       <div className="lightbox-modal" onClick={(e) => e.stopPropagation()}>
         <div className="lightbox-header">
           <div className="lightbox-title-group">
-            <span className="stitch-badge badge-primary">
-              {item.category || 'Official Visual'}
-            </span>
             <h3>{item.title}</h3>
+            <div className="lightbox-subtitle">
+              {item.category || 'Official Charter Poster'}
+            </div>
           </div>
 
           <div className="lightbox-actions">
@@ -42,18 +42,18 @@ export default function LightboxModal({ item, onClose }) {
               download
               target="_blank"
               rel="noreferrer"
-              className="btn-outline-dark lightbox-download"
+              className="lightbox-download"
             >
-              <Download size={15} />
+              <Download size={14} />
               <span>Download</span>
             </a>
             <button
               type="button"
               className="lightbox-close"
-              aria-label="Close preview"
+              aria-label="Close lightbox"
               onClick={onClose}
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
         </div>

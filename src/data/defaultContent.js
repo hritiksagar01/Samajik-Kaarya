@@ -115,12 +115,12 @@ export const DEFAULT_CONTENT = {
     },
     {
       id: 'info-2',
-      title: 'Community Development & Statutory Transparency',
+      title: 'Verified Governance & Public Accountability',
       category: 'Official Poster',
       date: 'Charter 2026',
       imageUrl: '/images/info-graphic-2.svg',
       description:
-        'Holistic framework integrating MCA Section 8 governance, Form 106 tax compliance, Udyam MSME services, and grassroots community resilience across India.',
+        'Statutory transparency dossier summarizing MCA Section 8 governance, PAN/TAN, Form 106 provisional registration, and Udyam MSME credentials.',
     },
   ],
   pillars: [
@@ -202,8 +202,8 @@ export const DEFAULT_CONTENT = {
   documents: {
     badge: 'STATUTORY COMPLIANCE & TRANSPARENCY',
     title: 'Official Registrations & Public Dossier',
-    subtitle:
-      'Verify our statutory credentials directly. Click “Preview Document” to inspect any official filing or download a PDF copy for institutional, CSR, or donor due diligence.',
+  subtitle:
+      'Verify our statutory credentials directly. Click “Preview PDF” to inspect any official filing or download a copy for institutional, CSR, or donor due diligence.',
     items: [
       {
         id: 'doc-coi',

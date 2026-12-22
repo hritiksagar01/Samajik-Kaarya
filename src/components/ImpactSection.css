@@ -1,0 +1,202 @@
+.impact-section {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+.impact-top-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.impact-text h2 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-navy);
+  margin: 14px 0 18px;
+}
+
+.impact-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-main);
+}
+
+/* Spotlight Preview Card (mirrors reference YouTube preview card) */
+.spotlight-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 310px;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: var(--color-navy-dark);
+}
+
+.spotlight-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.spotlight-card:hover img {
+  transform: scale(1.05);
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 29, 58, 0.15) 0%,
+    rgba(11, 29, 58, 0.82) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px 24px;
+}
+
+.spotlight-center-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-terracotta);
+  color: #ffffff;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(172, 51, 0, 0.45);
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.spotlight-card:hover .spotlight-center-btn {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--color-terracotta-dark);
+}
+
+.spotlight-caption-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 4px;
+}
+
+.spotlight-caption-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+/* Vision & Mission Dual Equal Cards */
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.vm-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 32px 30px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.vm-card-vision {
+  border-top: 4px solid var(--color-navy);
+}
+
+.vm-card-mission {
+  border-top: 4px solid var(--color-terracotta);
+}
+
+.vm-icon-box {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vm-card-vision .vm-icon-box {
+  background: rgba(28, 62, 112, 0.09);
+  color: var(--color-navy);
+}
+
+.vm-card-mission .vm-icon-box {
+  background: rgba(172, 51, 0, 0.09);
+  color: var(--color-terracotta);
+}
+
+.vm-card h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.vm-card-vision h3 {
+  color: var(--color-navy);
+}
+
+.vm-card-mission h3 {
+  color: var(--color-terracotta);
+}
+
+.vm-card p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 960px) {
+  .impact-top-grid,
+  .vm-grid {
+    grid-template-columns: 1fr;
+  }
+  .impact-text h2 {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 600px) {
+  .impact-section {
+    padding: 56px 0;
+  }
+  .impact-text h2 {
+    font-size: 27px;
+  }
+  .spotlight-card {
+    height: 240px;
+  }
+  .vm-card {
+    padding: 24px 20px;
+  }
+}

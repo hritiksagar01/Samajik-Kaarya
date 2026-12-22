@@ -1,24 +1,8 @@
 import { useEffect, useState } from 'react';
-import {
-  Download,
-  ExternalLink,
-  Eye,
-  FileText,
-  ShieldCheck,
-  X,
-} from 'lucide-react';
+import { Download, ExternalLink, Eye, FileText, X } from 'lucide-react';
 import './DocumentsSection.css';
 
-function getInitials(name = '') {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0].toUpperCase())
-    .join('');
-}
-
-export default function DocumentsSection({ branding, documents, leadership }) {
+export default function DocumentsSection({ branding, documents }) {
   const [activeDoc, setActiveDoc] = useState(null);
 
   useEffect(() => {
@@ -38,55 +22,56 @@ export default function DocumentsSection({ branding, documents, leadership }) {
   const credentials = [
     { label: 'CIN (MCA Section 8)', value: branding?.cin || 'U88900UP2026NPL252577' },
     { label: 'Section 8 Licence No.', value: branding?.section8Licence || '191883' },
-    { label: 'PAN / TAN (Govt. of India)', value: `${branding?.pan || 'AANCG4087B'} • ${branding?.tan || 'ALDG24209D'}` },
-    { label: 'Udyam MSME / Form 106 URN', value: `${branding?.udyam || 'UDYAM-UP-66-0048059'} • ${branding?.urn || 'AANCG4087BE20261'}` },
+    {
+      label: 'PAN / TAN (Govt. of India)',
+      value: `${branding?.pan || 'AANCG4087B'} • ${branding?.tan || 'ALDG24209D'}`,
+    },
+    {
+      label: 'Udyam MSME / Form 106 URN',
+      value: `${branding?.udyam || 'UDYAM-UP-66-0048059'} • ${branding?.urn || 'AANCG4087BE20261'}`,
+    },
   ];
 
   return (
-    <section id="documents" className="section-spacer" style={{ paddingTop: 28 }}>
+    <section id="documents" className="documents-section">
       <div className="container">
-        <div className="section-header-center">
-          <span className="stitch-badge badge-secondary">
-            <ShieldCheck size={14} />
-            <span>{documents?.badge || 'STATUTORY COMPLIANCE & TRANSPARENCY'}</span>
-          </span>
+        <div className="documents-head">
+          <span className="section-pill section-pill-navy">MORE INFO & OFFICIAL DOCS</span>
           <h2>{documents?.title || 'Official Registrations & Public Dossier'}</h2>
           <p>{documents?.subtitle}</p>
         </div>
 
-        {/* High-Trust Statutory Credentials Banner */}
-        <div className="stitch-card credentials-banner">
-          <div className="credentials-grid">
+        <div className="credentials-strip">
+          <div className="credentials-strip-grid">
             {credentials.map((cred) => (
-              <div key={cred.label} className="credential-item">
-                <span className="credential-label">{cred.label}</span>
-                <span className="credential-value">{cred.value}</span>
+              <div key={cred.label} className="cred-box">
+                <span className="cred-label">{cred.label}</span>
+                <span className="cred-value">{cred.value}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Official PDF Dossier Cards */}
         <div className="docs-grid">
           {(documents?.items || []).map((doc) => (
-            <article key={doc.id || doc.title} className="stitch-card stitch-card-hover doc-card">
+            <article key={doc.id || doc.title} className="doc-card">
               <div className="doc-card-top">
                 <div className="doc-icon-box">
-                  <FileText size={22} />
+                  <FileText size={20} />
                 </div>
-                <span className="doc-ref-date">{doc.date}</span>
+                <span className="doc-date-pill">{doc.date}</span>
               </div>
               <h3>{doc.title}</h3>
               <span className="doc-authority">{doc.authority}</span>
-              <div className="doc-reference">{doc.reference}</div>
+              <div className="doc-ref">{doc.reference}</div>
               <p className="doc-summary">{doc.summary}</p>
               <div className="doc-actions">
                 <button
                   type="button"
-                  className="btn-secondary doc-btn"
+                  className="btn-secondary doc-action-btn"
                   onClick={() => setActiveDoc(doc)}
                 >
-                  <Eye size={15} />
+                  <Eye size={14} />
                   <span>Preview PDF</span>
                 </button>
                 <a
@@ -94,56 +79,17 @@ export default function DocumentsSection({ branding, documents, leadership }) {
                   download
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-outline-dark doc-btn"
+                  className="btn-outline-dark doc-action-btn"
                 >
-                  <Download size={15} />
+                  <Download size={14} />
                   <span>Download</span>
                 </a>
               </div>
             </article>
           ))}
         </div>
-
-        {/* Founding Stewardship / Leadership */}
-        {leadership?.members?.length > 0 && (
-          <div className="stitch-card leadership-wrap">
-            <div className="leadership-head">
-              <span className="stitch-badge badge-primary">
-                {leadership.badge || 'FOUNDING STEWARDSHIP'}
-              </span>
-              <h3>{leadership.title || 'Board of Directors & Founding Subscribers'}</h3>
-              <p>{leadership.subtitle}</p>
-            </div>
-
-            <div className="leadership-grid">
-              {leadership.members.map((member) => (
-                <div key={member.id || member.name} className="leader-card">
-                  {member.imageUrl ? (
-                    <img
-                      src={member.imageUrl}
-                      alt={member.name}
-                      className="leader-avatar"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="leader-avatar-placeholder">
-                      {getInitials(member.name)}
-                    </div>
-                  )}
-                  <h4>{member.name}</h4>
-                  <div className="leader-role">{member.role}</div>
-                  <div className="leader-meta">
-                    {member.din} • {member.location}
-                  </div>
-                  <p className="leader-bio">{member.bio}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Inline PDF Viewer Modal */}
       {activeDoc && (
         <div
           className="pdf-modal-backdrop"
@@ -165,8 +111,8 @@ export default function DocumentsSection({ branding, documents, leadership }) {
                   href={activeDoc.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-outline-dark"
-                  style={{ padding: '9px 14px', fontSize: '0.82rem' }}
+                  className="btn-outline"
+                  style={{ padding: '8px 14px', fontSize: 12.5, borderWidth: 1 }}
                 >
                   <ExternalLink size={14} />
                   <span>Open Tab</span>
@@ -174,19 +120,19 @@ export default function DocumentsSection({ branding, documents, leadership }) {
                 <a
                   href={activeDoc.url}
                   download
-                  className="btn-primary"
-                  style={{ padding: '9px 14px', fontSize: '0.82rem' }}
+                  className="btn-gold"
+                  style={{ padding: '8px 14px', fontSize: 12.5 }}
                 >
                   <Download size={14} />
                   <span>Download</span>
                 </a>
                 <button
                   type="button"
-                  className="lightbox-close"
-                  aria-label="Close document preview"
+                  className="contact-close-pill"
                   onClick={() => setActiveDoc(null)}
+                  aria-label="Close PDF preview"
                 >
-                  <X size={20} />
+                  <X size={15} />
                 </button>
               </div>
             </div>

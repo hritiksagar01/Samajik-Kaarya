@@ -1,128 +1,262 @@
-import { useEffect, useState } from 'react';
-import { Heart, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Mail, Menu, Search, X } from 'lucide-react';
 import './Navbar.css';
 
-const NAV_ITEMS = [
-  { id: 'hero', label: 'Home' },
-  { id: 'purpose', label: 'Our Purpose' },
-  { id: 'gallery', label: 'Gallery & Infographics' },
-  { id: 'documents', label: 'More Info & Docs' },
-  { id: 'office', label: 'Verified Office' },
-];
-
-export default function Navbar({ branding }) {
-  const [activeId, setActiveId] = useState('hero');
-  const [menuOpen, setMenuOpen] = useState(false);
+export default function Navbar({
+  branding,
+  onOpenContact,
+  onOpenSearch,
+}) {
+  const [openMenu, setOpenMenu] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPos = window.scrollY + 140;
-      let current = 'hero';
-      for (const item of NAV_ITEMS) {
-        const el = document.getElementById(item.id);
-        if (el && el.offsetTop <= scrollPos) {
-          current = item.id;
-        }
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        if (drawerOpen) closeDrawer();
+        setOpenMenu(null);
       }
-      setActiveId(current);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    setActiveId(id);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [drawerOpen]);
+
+  const hamburgerRef = useRef(null);
+
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    window.setTimeout(() => hamburgerRef.current?.focus(), 20);
   };
 
+  const scrollTo = (id) => {
+    setOpenMenu(null);
+    setDrawerOpen(false);
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const navGroups = [
+    {
+      key: 'work',
+      label: 'Our Work',
+      items: [
+        { label: 'What We Do', action: () => scrollTo('work') },
+        { label: 'Vision & Mission', action: () => scrollTo('purpose') },
+        { label: 'Welfare Core Framework', action: () => scrollTo('framework') },
+        {
+          label: 'Citizen Grievance Desk',
+          action: () => {
+            setOpenMenu(null);
+            setDrawerOpen(false);
+            onOpenContact('Human Rights Violation / Grievance');
+          },
+        },
+      ],
+    },
+    {
+      key: 'about',
+      label: 'About Us',
+      items: [
+        { label: 'Our Impact & Spotlight', action: () => scrollTo('purpose') },
+        { label: 'Who We Are', action: () => scrollTo('work') },
+        { label: 'Founders & Directors', action: () => scrollTo('leadership') },
+        { label: 'Registered Office (Bhadohi)', action: () => scrollTo('contact') },
+      ],
+    },
+    {
+      key: 'involve',
+      label: 'Get Involved',
+      items: [
+        {
+          label: 'Join Our Team',
+          action: () => {
+            setOpenMenu(null);
+            setDrawerOpen(false);
+            onOpenContact('Volunteer / Join Foundation');
+          },
+        },
+        {
+          label: 'Community Partnerships',
+          action: () => {
+            setOpenMenu(null);
+            setDrawerOpen(false);
+            onOpenContact('Community Welfare & Outreach');
+          },
+        },
+        { label: 'Come Join Us Banner', action: () => scrollTo('join-us') },
+      ],
+    },
+    {
+      key: 'resources',
+      label: 'Resources',
+      items: [
+        { label: 'Official Posters & Charter', action: () => scrollTo('framework') },
+        { label: 'Certificate of Incorporation', action: () => scrollTo('documents') },
+        { label: 'Section 8 Licence & Form 106', action: () => scrollTo('documents') },
+        { label: 'e-MOA (INC-13) & Udyam MSME', action: () => scrollTo('documents') },
+      ],
+    },
+  ];
+
+  const brandName = branding?.orgName || 'Gaurishankar Jankalyan Foundation';
+  const primaryTitle = brandName.replace(/\s+Foundation$/i, '') || 'Gaurishankar Jankalyan';
+
   return (
-    <header className="navbar-wrap">
-      <div className="container-wide">
-        <nav className="navbar-pill" aria-label="Primary Navigation">
-          <a
-            href="#hero"
-            className="navbar-brand"
-            onClick={(e) => handleNavClick(e, 'hero')}
-          >
-            <img
-              src={branding?.logoUrl || '/images/logo.jpeg'}
-              alt={`${branding?.orgName || 'Foundation'} logo`}
-              className="navbar-logo"
-            />
-            <div className="navbar-brand-text">
-              <span className="navbar-org-name">
-                {branding?.orgName || 'Gaurishankar Jankalyan Foundation'}
-              </span>
-              <span className="navbar-tagline">
-                {branding?.tagline || 'Section 8 Non-Profit Foundation • India'}
-              </span>
-            </div>
-          </a>
+    <header className="site-header">
+      <div className="header-container">
+        <a
+          href="#hero"
+          className="header-brand"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo('hero');
+          }}
+        >
+          <img
+            src={branding?.logoUrl || '/images/logo.jpeg'}
+            alt={`${brandName} logo`}
+            className="header-logo"
+          />
+          <div className="header-brand-text">
+            <span className="header-title">{primaryTitle}</span>
+            <span className="header-subtitle">FOUNDATION</span>
+          </div>
+        </a>
 
-          <div className="navbar-links">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`navbar-link ${activeId === item.id ? 'active' : ''}`}
+        <nav className="header-nav" aria-label="Primary Navigation">
+          {navGroups.map((group) => (
+            <div
+              key={group.key}
+              className={`nav-dropdown ${openMenu === group.key ? 'open' : ''}`}
+              onMouseEnter={() => setOpenMenu(group.key)}
+              onMouseLeave={() => setOpenMenu(null)}
+            >
+              <button
+                type="button"
+                className="nav-trigger"
+                aria-expanded={openMenu === group.key}
+                onClick={() =>
+                  setOpenMenu((prev) => (prev === group.key ? null : group.key))
+                }
               >
-                {item.label}
-              </a>
-            ))}
-          </div>
+                <span>{group.label}</span>
+                <ChevronDown size={15} className="nav-chevron" />
+              </button>
 
-          <div className="navbar-actions">
-            <a
-              href="#office"
-              onClick={(e) => handleNavClick(e, 'office')}
-              className="btn-primary navbar-cta"
-            >
-              <Heart size={16} />
-              <span>{branding?.ctaLabel || 'Support / Contact'}</span>
-            </a>
-            <button
-              type="button"
-              className="navbar-toggle"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+              {openMenu === group.key && (
+                <div className="dropdown-panel">
+                  <div className="dropdown-menu">
+                    {group.items.map((item) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        className="dropdown-item"
+                        onClick={item.action}
+                      >
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
         </nav>
 
-        {menuOpen && (
-          <div className="stitch-card navbar-mobile-menu">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => handleNavClick(e, item.id)}
-                className={`navbar-mobile-link ${activeId === item.id ? 'active' : ''}`}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#office"
-              onClick={(e) => handleNavClick(e, 'office')}
-              className="btn-primary"
-              style={{ marginTop: 8, width: '100%' }}
-            >
-              <Heart size={16} />
-              <span>{branding?.ctaLabel || 'Support / Contact'}</span>
-            </a>
-          </div>
-        )}
+        <div className="header-actions">
+          <button
+            type="button"
+            className="header-contact-btn"
+            aria-label="Contact Us"
+            onClick={() => onOpenContact()}
+          >
+            <Mail size={16} />
+            <span className="header-contact-label">Contact Us</span>
+          </button>
+
+          <button
+            type="button"
+            className="header-search-btn"
+            aria-label="Search Foundation Portal"
+            onClick={onOpenSearch}
+          >
+            <Search size={18} />
+          </button>
+
+          <button
+            ref={hamburgerRef}
+            type="button"
+            className="header-hamburger"
+            aria-label="Open navigation menu"
+            aria-expanded={drawerOpen}
+            onClick={() => setDrawerOpen(true)}
+          >
+            <Menu size={20} />
+          </button>
+        </div>
       </div>
+
+      {/* Properly hidden Mobile Drawer */}
+      <div
+        className={`mobile-drawer-backdrop ${drawerOpen ? 'open' : ''}`}
+        onClick={closeDrawer}
+      />
+      <aside
+        className={`mobile-drawer ${drawerOpen ? 'open' : ''}`}
+        aria-hidden={!drawerOpen}
+      >
+        <div className="mobile-drawer-head">
+          <strong>Navigation</strong>
+          <button
+            type="button"
+            className="mobile-drawer-close"
+            aria-label="Close navigation menu"
+            onClick={closeDrawer}
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="mobile-drawer-body">
+          {navGroups.map((group) => (
+            <div key={group.key} className="mobile-nav-group">
+              <h4>{group.label}</h4>
+              {group.items.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  className="mobile-nav-link"
+                  onClick={item.action}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div className="mobile-drawer-foot">
+          <button
+            type="button"
+            className="btn-primary"
+            style={{ width: '100%' }}
+            onClick={() => {
+              setDrawerOpen(false);
+              onOpenContact();
+            }}
+          >
+            <Mail size={16} />
+            <span>Contact & Inquiry Desk</span>
+          </button>
+        </div>
+      </aside>
     </header>
   );
 }

@@ -1,0 +1,135 @@
+.founders-section {
+  padding: 80px 0;
+  background: var(--bg-warm);
+}
+
+.founders-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.founders-head h2 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  color: var(--color-navy);
+  margin: 12px 0 10px;
+  text-wrap: balance;
+}
+
+.founders-head p {
+  font-size: 15.5px;
+  color: var(--text-muted);
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.founder-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid var(--border-warm);
+  padding: 34px 26px 30px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.founder-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.founder-avatar-monogram,
+.founder-avatar-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  border: 4px solid var(--bg-warm);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.founder-avatar-img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.founder-avatar-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.founder-bg-0 {
+  background: var(--color-navy);
+}
+.founder-bg-1 {
+  background: var(--color-terracotta);
+}
+.founder-bg-2 {
+  background: var(--color-ochre);
+}
+
+.founder-card h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.founder-role-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(172, 51, 0, 0.08);
+  color: var(--color-terracotta);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.founder-location {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 10px;
+}
+
+.founder-bio {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.founders-cta-wrap {
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .founders-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .founders-section {
+    padding: 56px 0;
+  }
+  .founders-head h2 {
+    font-size: 30px;
+  }
+}
