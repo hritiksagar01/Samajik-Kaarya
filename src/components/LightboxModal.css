@@ -1,0 +1,120 @@
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(18, 22, 20, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.lightbox-modal {
+  width: 100%;
+  max-width: 960px;
+  max-height: 92vh;
+  background: #FFFFFF;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+}
+
+.lightbox-title-group {
+  min-width: 0;
+}
+
+.lightbox-title-group h3 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 6px;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lightbox-download {
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+.lightbox-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-main);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  transform: rotate(90deg);
+  background: var(--terra-primary);
+  color: #FFFFFF;
+  border-color: var(--terra-primary);
+}
+
+.lightbox-body {
+  background: var(--bg-main);
+  padding: 20px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.lightbox-body img {
+  max-height: 68vh;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(31, 36, 33, 0.12);
+}
+
+.lightbox-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .lightbox-header {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+  .lightbox-body {
+    padding: 12px;
+  }
+  .lightbox-footer {
+    padding: 12px 16px;
+  }
+}

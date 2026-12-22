@@ -1,0 +1,286 @@
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 34px;
+}
+
+.gallery-card {
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.gallery-image-box {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+
+.gallery-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(25, 32, 28, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.86rem;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.gallery-card:hover .gallery-image-box img {
+  transform: scale(1.06);
+}
+
+.gallery-card:hover .gallery-hover-overlay {
+  opacity: 1;
+}
+
+.gallery-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gallery-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.gallery-card-meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.gallery-cat-pill {
+  color: var(--terra-primary);
+  background: var(--terra-light);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Collapsible Infographics Strip */
+.infographics-strip {
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+
+.infographics-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.infographics-header-text {
+  max-width: 680px;
+}
+
+.infographics-header-text h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 10px 0 6px;
+}
+
+.infographics-header-text p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.infographics-grid {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-warm);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  animation: fadeIn 0.35s ease;
+}
+
+.infographic-card {
+  border-radius: 20px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-main);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  text-align: left;
+  padding: 0;
+}
+
+.infographic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glass);
+  border-color: rgba(217, 107, 67, 0.45);
+}
+
+.infographic-image-wrap {
+  height: 260px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+}
+
+.infographic-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.infographic-card-footer {
+  padding: 14px 18px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.infographic-card-footer strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.98rem;
+  color: var(--text-main);
+}
+
+.infographic-card-footer span {
+  font-size: 0.78rem;
+  color: var(--terra-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 6 Core Pillars Strip */
+.pillars-strip {
+  padding: 32px;
+  margin-bottom: 36px;
+}
+
+.pillars-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.pillars-strip-head h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pillar-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pillar-card:hover {
+  border-color: rgba(217, 107, 67, 0.35);
+  transform: translateY(-2px);
+}
+
+.pillar-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--terra-primary);
+  background: var(--terra-light);
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.pillar-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.pillar-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.gallery-bottom-cta {
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .infographics-grid {
+    grid-template-columns: 1fr;
+  }
+  .infographics-strip,
+  .pillars-strip {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}

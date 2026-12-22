@@ -1,0 +1,11 @@
+name = "gaurishankar-jankalyan-foundation"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "dist"
+
+# Optional for CLI deploys — you can also bind this directly in the
+# Cloudflare Dashboard: Pages → Your Project → Settings → Functions → KV namespace bindings
+# Variable name MUST be: GJF_DATA
+#
+# [[kv_namespaces]]
+# binding = "GJF_DATA"
+# id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"

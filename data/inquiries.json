@@ -1,0 +1,22 @@
+[
+  {
+    "id": "inq-seed-1",
+    "name": "Anjali Verma",
+    "phone": "+91 98110 44210",
+    "email": "anjali.verma@example.org",
+    "category": "Volunteer / Join Foundation",
+    "message": "Namaste, I am a teacher based in Bhadohi and would love to volunteer on weekends for the child education and nutrition awareness drive.",
+    "status": "New",
+    "date": "20 Dec 2026, 11:30 AM"
+  },
+  {
+    "id": "inq-seed-2",
+    "name": "Prakash Narayan",
+    "phone": "+91 94500 88219",
+    "email": "prakash.n@example.org",
+    "category": "Community Welfare & Outreach",
+    "message": "Requesting information on organizing a health and hygiene awareness camp for senior citizens in our gram panchayat near Aurai.",
+    "status": "In Review",
+    "date": "18 Dec 2026, 04:15 PM"
+  }
+]

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#EFE8DB"/>
+    </linearGradient>
+    <linearGradient id="terra" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D96B43"/>
+      <stop offset="100%" stop-color="#C25832"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg2)"/>
+  <rect x="28" y="28" width="744" height="944" rx="28" fill="none" stroke="#2E4E3F" stroke-width="2" stroke-opacity="0.28"/>
+
+  <!-- Top Pill -->
+  <rect x="240" y="64" width="320" height="36" rx="18" fill="#2E4E3F"/>
+  <text x="400" y="87" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" letter-spacing="2">STATUTORY TRANSPARENCY DOSSIER</text>
+
+  <text x="400" y="150" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="34" font-weight="800" fill="#1F2421">Verified Governance &amp;</text>
+  <text x="400" y="190" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="34" font-weight="800" fill="#D96B43">Public Accountability</text>
+  <text x="400" y="224" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#6E7570">Gaurishankar Jankalyan Foundation — Incorporated 14 September 2026</text>
+
+  <!-- Central Stats Band -->
+  <rect x="64" y="264" width="672" height="122" rx="22" fill="url(#terra)"/>
+  <text x="176" y="318" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">100%</text>
+  <text x="176" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FCE9E2">INCOME FOR CHARITY</text>
+  <text x="176" y="364" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" fill="#FCE9E2">Zero Dividends Permitted</text>
+
+  <line x1="288" y1="292" x2="288" y2="358" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="400" y="318" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">Sec. 8</text>
+  <text x="400" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FCE9E2">COMPANIES ACT, 2013</text>
+  <text x="400" y="364" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" fill="#FCE9E2">Licence No. 191883</text>
+
+  <line x1="512" y1="292" x2="512" y2="358" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="624" y="318" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="32" font-weight="800" fill="#FFFFFF">All India</text>
+  <text x="624" y="346" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FCE9E2">TERRITORIAL EXTENT</text>
+  <text x="624" y="364" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="11" fill="#FCE9E2">e-MOA Clause 4</text>
+
+  <!-- Credential Rows -->
+  <rect x="64" y="418" width="672" height="72" rx="16" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="1.5"/>
+  <text x="96" y="449" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#6E7570">CORPORATE IDENTITY NUMBER (CIN)</text>
+  <text x="96" y="474" font-family="Outfit, Arial, sans-serif" font-size="19" font-weight="800" fill="#2E4E3F">U88900UP2026NPL252577</text>
+  <rect x="572" y="438" width="136" height="32" rx="16" fill="#2E4E3F" fill-opacity="0.1"/>
+  <text x="640" y="459" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#2E4E3F">MCA VERIFIED</text>
+
+  <rect x="64" y="506" width="672" height="72" rx="16" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="1.5"/>
+  <text x="96" y="537" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#6E7570">PERMANENT ACCOUNT NUMBER (PAN) &amp; TAN</text>
+  <text x="96" y="562" font-family="Outfit, Arial, sans-serif" font-size="19" font-weight="800" fill="#1F2421">PAN: AANCG4087B  •  TAN: ALDG24209D</text>
+  <rect x="572" y="526" width="136" height="32" rx="16" fill="#D96B43" fill-opacity="0.12"/>
+  <text x="640" y="547" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#C25832">GOVT. OF INDIA</text>
+
+  <rect x="64" y="594" width="672" height="72" rx="16" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="1.5"/>
+  <text x="96" y="625" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#6E7570">PROVISIONAL REGISTRATION (FORM 106 u/s 332)</text>
+  <text x="96" y="650" font-family="Outfit, Arial, sans-serif" font-size="19" font-weight="800" fill="#2E4E3F">URN: AANCG4087BE20261 (TY 2026-27 to 2028-29)</text>
+  <rect x="572" y="614" width="136" height="32" rx="16" fill="#2E4E3F" fill-opacity="0.1"/>
+  <text x="640" y="635" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#2E4E3F">CHARITABLE</text>
+
+  <rect x="64" y="682" width="672" height="72" rx="16" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="1.5"/>
+  <text x="96" y="713" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#6E7570">UDYAM (MSME) REGISTRATION • NIC 88900</text>
+  <text x="96" y="738" font-family="Outfit, Arial, sans-serif" font-size="19" font-weight="800" fill="#1F2421">UDYAM-UP-66-0048059 (Micro • Services)</text>
+  <rect x="572" y="702" width="136" height="32" rx="16" fill="#D96B43" fill-opacity="0.12"/>
+  <text x="640" y="723" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="12" font-weight="700" fill="#C25832">MSME ACTIVE</text>
+
+  <!-- Accountability Promise -->
+  <rect x="64" y="786" width="672" height="150" rx="22" fill="#2E4E3F"/>
+  <text x="400" y="828" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="14" font-weight="700" fill="#E8C9B8" letter-spacing="2">CORE GOVERNANCE COMMITMENTS</text>
+  <text x="400" y="862" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#FFFFFF">✓ Separate audited books of accounts examined annually by qualified auditors</text>
+  <text x="400" y="890" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#FFFFFF">✓ Strictly non-profit, non-trade-union, non-discriminatory public utility mission</text>
+  <text x="400" y="918" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#FFFFFF">✓ Assets protected under Section 8 — transferable only to similar Section 8 entities</text>
+</svg>

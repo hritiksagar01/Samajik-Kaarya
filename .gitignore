@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.dev.vars
+.wrangler/
+uploads/*
+!uploads/.gitkeep
+data/*.tmp
+*.log
+.DS_Store

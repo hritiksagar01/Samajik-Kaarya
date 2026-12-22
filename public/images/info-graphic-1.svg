@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F2ECE0"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2E4E3F"/>
+      <stop offset="100%" stop-color="#223B2F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="28" y="28" width="744" height="944" rx="28" fill="none" stroke="#D96B43" stroke-width="2" stroke-opacity="0.35"/>
+
+  <!-- Header Banner -->
+  <rect x="48" y="48" width="704" height="176" rx="22" fill="url(#headerGrad)"/>
+  <circle cx="400" cy="96" r="22" fill="#D96B43" fill-opacity="0.22"/>
+  <path d="M400 82 C407 90, 412 96, 400 108 C388 96, 393 90, 400 82 Z" fill="#D96B43"/>
+  <text x="400" y="142" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="14" font-weight="700" fill="#E8C9B8" letter-spacing="3">OFFICIAL MISSION CHARTER • SECTION 8 NGO</text>
+  <text x="400" y="178" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="31" font-weight="800" fill="#FFFFFF">GAURISHANKAR JANKALYAN</text>
+  <text x="400" y="206" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="22" font-weight="700" fill="#F3E5DA" letter-spacing="4">FOUNDATION</text>
+
+  <!-- Title -->
+  <text x="400" y="282" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="28" font-weight="800" fill="#1F2421">Four Pillars of Inclusive Social Welfare</text>
+  <text x="400" y="310" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="15" fill="#6E7570">Without discrimination of caste, creed, gender, religion, region, or economic status</text>
+  <line x1="300" y1="332" x2="500" y2="332" stroke="#D96B43" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 2x2 Pillar Cards -->
+  <!-- Card 1 -->
+  <rect x="64" y="366" width="320" height="218" rx="22" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="2"/>
+  <circle cx="116" cy="422" r="28" fill="#D96B43" fill-opacity="0.12"/>
+  <text x="116" y="430" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="22" font-weight="800" fill="#D96B43">01</text>
+  <text x="160" y="418" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Child Welfare &amp;</text>
+  <text x="160" y="442" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Education</text>
+  <text x="90" y="486" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">Care, protection, foundational learning,</text>
+  <text x="90" y="508" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">childcare centres, nutrition awareness,</text>
+  <text x="90" y="530" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">and empowerment for EWS children.</text>
+  <rect x="90" y="548" width="120" height="6" rx="3" fill="#D96B43"/>
+
+  <!-- Card 2 -->
+  <rect x="416" y="366" width="320" height="218" rx="22" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="2"/>
+  <circle cx="468" cy="422" r="28" fill="#2E4E3F" fill-opacity="0.12"/>
+  <text x="468" y="430" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="22" font-weight="800" fill="#2E4E3F">02</text>
+  <text x="512" y="418" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Women’s</text>
+  <text x="512" y="442" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Empowerment</text>
+  <text x="442" y="486" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">Legal awareness, social counselling,</text>
+  <text x="442" y="508" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">vocational skill training, and sustainable</text>
+  <text x="442" y="530" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">livelihood support across communities.</text>
+  <rect x="442" y="548" width="120" height="6" rx="3" fill="#2E4E3F"/>
+
+  <!-- Card 3 -->
+  <rect x="64" y="612" width="320" height="218" rx="22" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="2"/>
+  <circle cx="116" cy="668" r="28" fill="#2E4E3F" fill-opacity="0.12"/>
+  <text x="116" y="676" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="22" font-weight="800" fill="#2E4E3F">03</text>
+  <text x="160" y="664" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Senior Citizens &amp;</text>
+  <text x="160" y="688" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Disability Inclusion</text>
+  <text x="90" y="732" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">Dignity, referral services, counselling,</text>
+  <text x="90" y="754" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">social inclusion drives, and dedicated</text>
+  <text x="90" y="776" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">support for elders and PwDs.</text>
+  <rect x="90" y="794" width="120" height="6" rx="3" fill="#2E4E3F"/>
+
+  <!-- Card 4 -->
+  <rect x="416" y="612" width="320" height="218" rx="22" fill="#FFFFFF" stroke="#EAE3D5" stroke-width="2"/>
+  <circle cx="468" cy="668" r="28" fill="#D96B43" fill-opacity="0.12"/>
+  <text x="468" y="676" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="22" font-weight="800" fill="#D96B43">04</text>
+  <text x="512" y="664" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">Health, Nutrition</text>
+  <text x="512" y="688" font-family="Outfit, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2421">&amp; Disaster Relief</text>
+  <text x="442" y="732" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">Hygiene, sanitation camps, emergency</text>
+  <text x="442" y="754" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">relief, rehabilitation, and grassroots</text>
+  <text x="442" y="776" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="14" fill="#6E7570">community help centres pan-India.</text>
+  <rect x="442" y="794" width="120" height="6" rx="3" fill="#D96B43"/>
+
+  <!-- Footer Credentials Bar -->
+  <rect x="64" y="860" width="672" height="84" rx="18" fill="#191E1B"/>
+  <text x="400" y="895" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="13" font-weight="700" fill="#D96B43" letter-spacing="1.5">CIN: U88900UP2026NPL252577  •  LICENCE NO: 191883</text>
+  <text x="400" y="922" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="13" fill="#D2DBD5">Sant Ravidas Nagar (Bhadohi), Uttar Pradesh – 221402  •  Whole of India Mandate</text>
+</svg>
