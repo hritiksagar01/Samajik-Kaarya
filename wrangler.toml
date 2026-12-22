@@ -1,10 +1,15 @@
 name = "gaurishankar-jankalyan-foundation"
+main = "worker.js"
 compatibility_date = "2026-01-01"
-pages_build_output_dir = "dist"
 
-# Optional for CLI deploys — you can also bind this directly in the
-# Cloudflare Dashboard: Pages → Your Project → Settings → Functions → KV namespace bindings
-# Variable name MUST be: GJF_DATA
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/uploads/*"]
+
+# Optional for CLI deploys — or bind in Cloudflare Dashboard:
+# Settings → Bindings → Add → KV namespace → Variable name: GJF_DATA
 #
 # [[kv_namespaces]]
 # binding = "GJF_DATA"

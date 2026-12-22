@@ -10,13 +10,14 @@ This project is ready to deploy on **Cloudflare Pages** (free tier supported) wi
 
 1. Push this project folder to a GitHub or GitLab repository.
    - `.env`, `.dev.vars`, `node_modules/`, and `dist/` are already in `.gitignore`.
-2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages → Create → Pages → Connect to Git**.
+2. In the [Cloudflare Dashboard](https://dash.cloudflare.com/), go to **Workers & Pages → Create → Connect to Git**.
 3. Select your repository and configure the build:
-   - **Framework preset:** `Vite`
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
+   - **Deploy command:** `npx wrangler deploy` *(uses [wrangler.toml](./wrangler.toml) + [worker.js](./worker.js) + `dist/` automatically)*
 4. Click **Save and Deploy**.
-   - Your public website, official PDF dossier, images, and SPA routes (`/`, `/admin/login`, `/admin`) go live immediately!
+   - Your public website, official PDF dossier, images, API routes (`/api/*`), and SPA routes (`/`, `/admin/login`, `/admin`) go live immediately!
+
+> If you instead created a **classic Pages** project manually, change the **Deploy command** to `npx wrangler pages deploy dist` (or run `npm run cf:pages:deploy`).
 
 ---
 

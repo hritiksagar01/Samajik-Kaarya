@@ -10,8 +10,9 @@
     "preview": "vite preview",
     "start": "node server.js",
     "dev:server": "node --watch server.js",
-    "cf:dev": "npm run build && npx wrangler pages dev dist --kv GJF_DATA",
-    "cf:deploy": "npm run build && npx wrangler pages deploy dist"
+    "cf:dev": "npm run build && npx wrangler dev",
+    "cf:deploy": "npm run build && npx wrangler deploy",
+    "cf:pages:deploy": "npm run build && npx wrangler pages deploy dist"
   },
   "dependencies": {
     "cors": "^2.8.5",
