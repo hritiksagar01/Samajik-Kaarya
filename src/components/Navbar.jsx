@@ -4,6 +4,7 @@ import './Navbar.css';
 
 export default function Navbar({
   branding,
+  documents,
   onOpenContact,
   onOpenSearch,
 }) {
@@ -49,15 +50,11 @@ export default function Navbar({
       items: [
         { label: 'What We Do', action: () => scrollTo('work') },
         { label: 'Vision & Mission', action: () => scrollTo('purpose') },
-        { label: 'Welfare Core Framework', action: () => scrollTo('framework') },
-        {
-          label: 'Citizen Grievance Desk',
-          action: () => {
-            setOpenMenu(null);
-            setDrawerOpen(false);
-            onOpenContact('Human Rights Violation / Grievance');
-          },
-        },
+        { label: 'Citizen Grievance Desk', action: () => {
+          setOpenMenu(null);
+          setDrawerOpen(false);
+          onOpenContact('Human Rights Violation / Grievance');
+        } },
       ],
     },
     {
@@ -96,12 +93,20 @@ export default function Navbar({
     {
       key: 'resources',
       label: 'Resources',
-      items: [
-        { label: 'Official Posters & Charter', action: () => scrollTo('framework') },
-        { label: 'Certificate of Incorporation', action: () => scrollTo('documents') },
-        { label: 'Section 8 Licence & Form 106', action: () => scrollTo('documents') },
-        { label: 'e-MOA (INC-13) & Udyam MSME', action: () => scrollTo('documents') },
-      ],
+      items: (documents?.items || [
+        { title: 'Certificate of Incorporation', url: '/docs/certificate-of-incorporation.pdf' },
+        { title: 'Section 8 Licence', url: '/docs/section-8-licence.pdf' },
+        { title: 'Form 106 Order', url: '/docs/form-106-provisional-registration.pdf' },
+        { title: 'Udyam MSME Certificate', url: '/docs/udyam-msme-certificate.pdf' },
+        { title: 'e-MOA (INC-13)', url: '/docs/emoa-inc-13.pdf' },
+      ]).map((doc) => ({
+        label: doc.title,
+        action: () => {
+          setOpenMenu(null);
+          setDrawerOpen(false);
+          window.open(doc.url, '_blank', 'noopener,noreferrer');
+        },
+      })),
     },
   ];
 

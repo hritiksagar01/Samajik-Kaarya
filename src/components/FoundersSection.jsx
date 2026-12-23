@@ -55,10 +55,10 @@ export default function FoundersSection({ leadership }) {
             type="button"
             className="btn-primary"
             onClick={() =>
-              document.getElementById('documents')?.scrollIntoView({ behavior: 'smooth' })
+              document.getElementById('compliance')?.scrollIntoView({ behavior: 'smooth' })
             }
           >
-            <span>View Official Registration Dossier</span>
+            <span>View Statutory Details</span>
             <ExternalLink size={16} />
           </button>
         </div>

@@ -1,7 +1,7 @@
-import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { FileText, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import './Footer.css';
 
-export default function Footer({ branding, office, onOpenContact }) {
+export default function Footer({ branding, office, documents, onOpenContact }) {
   const year = new Date().getFullYear();
 
   const scrollTo = (id) => {
@@ -9,11 +9,31 @@ export default function Footer({ branding, office, onOpenContact }) {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const regItems = [
+    { label: 'CIN (Section 8)', value: branding?.cin || 'U88900UP2026NPL252577' },
+    { label: 'Sec. 8 Licence', value: branding?.section8Licence || '191883' },
+    { label: 'PAN', value: branding?.pan || 'AANCG4087B' },
+    { label: 'TAN', value: branding?.tan || 'ALDG24209D' },
+    { label: 'Udyam (MSME)', value: branding?.udyam || 'UDYAM-UP-66-0048059' },
+    { label: 'Form 106 URN', value: branding?.urn || 'AANCG4087BE20261' },
+  ];
+
+  const docLinks = (documents?.items || []).length
+    ? documents.items
+    : [
+        { id: 'doc-coi', title: 'Incorporation Cert.', url: '/docs/certificate-of-incorporation.pdf' },
+        { id: 'doc-sec8', title: 'Section 8 Licence', url: '/docs/section-8-licence.pdf' },
+        { id: 'doc-form106', title: 'Form 106 Order', url: '/docs/form-106-provisional-registration.pdf' },
+        { id: 'doc-udyam', title: 'Udyam MSME', url: '/docs/udyam-msme-certificate.pdf' },
+        { id: 'doc-moa', title: 'e-MOA (INC-13)', url: '/docs/emoa-inc-13.pdf' },
+        { id: 'doc-aoa', title: 'e-AOA (INC-31)', url: '/docs/eaoa-inc-31.pdf' },
+      ];
+
   return (
     <footer id="contact" className="site-footer">
       <div className="container">
         <div className="footer-5col">
-          {/* Col 1: Brand + Contact + Reg No */}
+          {/* Col 1: Brand + Contact */}
           <div className="footer-brand-col">
             <div className="footer-brand-row">
               <img
@@ -49,16 +69,6 @@ export default function Footer({ branding, office, onOpenContact }) {
                 {office?.email}
               </a>
             </div>
-
-            <div className="footer-contact-line" style={{ marginTop: 12 }}>
-              <ShieldCheck size={15} style={{ color: '#d3af45', flexShrink: 0, marginTop: 3 }} />
-              <span>
-                Reg. No. (CIN):{' '}
-                <strong className="footer-gold-val">
-                  {branding?.cin || 'U88900UP2026NPL252577'}
-                </strong>
-              </span>
-            </div>
           </div>
 
           {/* Col 2: Our Work */}
@@ -76,8 +86,11 @@ export default function Footer({ branding, office, onOpenContact }) {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => scrollTo('framework')}>
-                  Welfare Framework
+                <button
+                  type="button"
+                  onClick={() => onOpenContact('Community Welfare & Outreach')}
+                >
+                  Welfare Programmes
                 </button>
               </li>
               <li>
@@ -106,8 +119,8 @@ export default function Footer({ branding, office, onOpenContact }) {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => scrollTo('documents')}>
-                  Statutory Profile
+                <button type="button" onClick={() => scrollTo('compliance')}>
+                  Legal & Compliance
                 </button>
               </li>
               <li>
@@ -118,9 +131,9 @@ export default function Footer({ branding, office, onOpenContact }) {
             </ul>
           </div>
 
-          {/* Col 4: Resources */}
+          {/* Col 4: Official Filings */}
           <div className="footer-col">
-            <h4>Resources</h4>
+            <h4>Official Filings</h4>
             <ul className="footer-links-list">
               <li>
                 <a href="/docs/certificate-of-incorporation.pdf" target="_blank" rel="noreferrer">
@@ -184,19 +197,44 @@ export default function Footer({ branding, office, onOpenContact }) {
           </div>
         </div>
 
-        <div className="footer-mid-strip">
-          Section 8 Licence:{' '}
-          <span className="footer-gold-val">
-            #{branding?.section8Licence || '191883'}
-          </span>{' '}
-          • Udyam MSME:{' '}
-          <span className="footer-gold-val" style={{ whiteSpace: 'nowrap' }}>
-            {branding?.udyam || 'UDYAM-UP-66-0048059'}
-          </span>{' '}
-          • Form 106 URN:{' '}
-          <span className="footer-gold-val" style={{ whiteSpace: 'nowrap' }}>
-            {branding?.urn || 'AANCG4087BE20261'}
-          </span>
+        {/* Sleek Statutory & Legal Disclosures Bar (Major-NGO Footer Style) */}
+        <div id="compliance" className="footer-compliance-bar">
+          <div className="footer-compliance-head">
+            <span className="footer-compliance-title">
+              <ShieldCheck size={15} />
+              <span>Statutory Registrations & Public Disclosures</span>
+            </span>
+            <span className="footer-compliance-note">
+              Registered under Companies Act, 2013 • Inc. {branding?.incorporationDate || '14 September 2026'}
+            </span>
+          </div>
+
+          <div className="footer-reg-grid">
+            {regItems.map((item) => (
+              <div key={item.label} className="footer-reg-item">
+                <span className="footer-reg-label">{item.label}</span>
+                <span className="footer-reg-val" title={item.value}>
+                  {item.value}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="footer-docs-row">
+            <span className="footer-docs-label">Public PDFs:</span>
+            {docLinks.map((doc) => (
+              <a
+                key={doc.id || doc.title}
+                href={doc.url}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-doc-chip"
+              >
+                <FileText size={12} />
+                <span>{doc.title}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="footer-bottom-bar">

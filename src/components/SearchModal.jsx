@@ -24,22 +24,21 @@ export default function SearchModal({ open, content, onClose, onNavigate }) {
       { title: 'Vision & Mission', meta: 'Foundation Purpose', target: 'purpose' },
       { title: 'Who We Are / What We Do', meta: 'Action Pillars', target: 'work' },
       { title: 'Founders & Directors', meta: 'Leadership Team', target: 'leadership' },
-      { title: 'Core Values & Welfare Framework', meta: 'Constitutional Charter', target: 'framework' },
-      { title: 'Official Registrations & PDF Dossier', meta: 'Statutory Compliance', target: 'documents' },
+      { title: 'Official Registrations & Legal Disclosures', meta: 'CIN, Section 8, PAN, TAN, Udyam & PDFs', target: 'compliance' },
       { title: 'Registered Office (Bhadohi, UP)', meta: 'Contact Details', target: 'contact' },
     ];
     (content?.documents?.items || []).forEach((doc) => {
       items.push({
         title: doc.title,
         meta: `${doc.reference} • Official PDF`,
-        target: 'documents',
+        target: 'compliance',
       });
     });
     (content?.pillars || []).forEach((p) => {
       items.push({
         title: p.title,
         meta: p.description,
-        target: 'framework',
+        target: 'purpose',
       });
     });
     return items;
@@ -49,9 +48,9 @@ export default function SearchModal({ open, content, onClose, onNavigate }) {
     const q = query.trim().toLowerCase();
     if (!q) {
       return [
-        { title: 'Certificate of Incorporation', meta: 'CIN: U88900UP2026NPL252577', target: 'documents' },
-        { title: 'Section 8 Licence & Form 106', meta: 'Statutory Approvals', target: 'documents' },
-        { title: 'Welfare Core Framework', meta: 'Posters & 5 Core Values', target: 'framework' },
+        { title: 'Certificate of Incorporation', meta: 'CIN: U88900UP2026NPL252577', target: 'compliance' },
+        { title: 'Section 8 Licence & Form 106', meta: 'Statutory Approvals', target: 'compliance' },
+        { title: 'Vision & Mission', meta: 'Our Impact & Purpose', target: 'purpose' },
         { title: 'Founders & Directors', meta: 'Board Stewardship', target: 'leadership' },
       ];
     }

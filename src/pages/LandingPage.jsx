@@ -5,18 +5,14 @@ import Hero from '../components/Hero';
 import ImpactSection from '../components/ImpactSection';
 import ActionCardsSection from '../components/ActionCardsSection';
 import FoundersSection from '../components/FoundersSection';
-import FrameworkSection from '../components/FrameworkSection';
-import DocumentsSection from '../components/DocumentsSection';
 import JoinBannerSection from '../components/JoinBannerSection';
 import Footer from '../components/Footer';
-import LightboxModal from '../components/LightboxModal';
 import ContactModal from '../components/ContactModal';
 import SearchModal from '../components/SearchModal';
 import { useContent } from '../hooks/useContent';
 
 export default function LandingPage() {
   const { content } = useContent();
-  const [lightboxItem, setLightboxItem] = useState(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactCategory, setContactCategory] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
@@ -43,6 +39,7 @@ export default function LandingPage() {
     <div className="site-wrapper">
       <Navbar
         branding={content.branding}
+        documents={content.documents}
         onOpenContact={openContact}
         onOpenSearch={() => setSearchOpen(true)}
       />
@@ -57,7 +54,7 @@ export default function LandingPage() {
         <ImpactSection
           branding={content.branding}
           purpose={content.purpose}
-          onOpenDossier={() => navigateToSection('documents')}
+          onOpenDossier={() => navigateToSection('compliance')}
         />
 
         <ActionCardsSection
@@ -67,22 +64,13 @@ export default function LandingPage() {
 
         <FoundersSection leadership={content.leadership} />
 
-        <FrameworkSection
-          infographics={content.infographics}
-          onSelectImage={setLightboxItem}
-        />
-
-        <DocumentsSection
-          branding={content.branding}
-          documents={content.documents}
-        />
-
         <JoinBannerSection onOpenContact={openContact} />
       </main>
 
       <Footer
         branding={content.branding}
         office={content.office}
+        documents={content.documents}
         onOpenContact={openContact}
       />
 
@@ -94,8 +82,6 @@ export default function LandingPage() {
       >
         <ArrowUp size={20} />
       </button>
-
-      <LightboxModal item={lightboxItem} onClose={() => setLightboxItem(null)} />
 
       <ContactModal
         open={contactOpen}
