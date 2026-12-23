@@ -183,21 +183,21 @@
       },
       {
         "id": "dir-2",
+        "name": "Krishna Kumar",
+        "role": "Director & Founding Subscriber",
+        "din": "DIN: 11870494",
+        "location": "Sant Ravidas Nagar (Bhadohi), UP",
+        "bio": "Supports local registered office coordination, rural welfare engagement, and community help-desk operations across Sant Ravidas Nagar (Bhadohi).",
+        "imageUrl": "/images/leader-1.jpeg",
+        "imageVerified": true
+      },
+      {
+        "id": "dir-3",
         "name": "Dheeraj Chauhan",
         "role": "Director & Subscriber",
         "din": "DIN: 11945566",
         "location": "Aligarh, Uttar Pradesh",
         "bio": "Oversees community mobilization, volunteer networks, and capacity-building programmes across Uttar Pradesh.",
-        "imageUrl": "/images/leader-1.jpeg",
-        "imageVerified": false
-      },
-      {
-        "id": "dir-3",
-        "name": "Krishna Kumar",
-        "role": "Founding Subscriber",
-        "din": "Registered in e-MOA",
-        "location": "Sant Ravidas Nagar (Bhadohi), UP",
-        "bio": "Supports local registered office coordination, rural welfare engagement, and community help-desk operations in Bhadohi.",
         "imageUrl": "",
         "imageVerified": false
       }
