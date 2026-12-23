@@ -187,16 +187,6 @@ export const DEFAULT_CONTENT = {
         imageUrl: '/images/leader-1.jpeg',
         imageVerified: true,
       },
-      {
-        id: 'dir-3',
-        name: 'Dheeraj Chauhan',
-        role: 'Director & Subscriber',
-        din: 'DIN: 11945566',
-        location: 'Aligarh, Uttar Pradesh',
-        bio: 'Oversees community mobilization, volunteer networks, and capacity-building programmes across Uttar Pradesh.',
-        imageUrl: '',
-        imageVerified: false,
-      },
     ],
   },
   documents: {

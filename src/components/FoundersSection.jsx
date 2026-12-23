@@ -25,7 +25,7 @@ export default function FoundersSection({ leadership }) {
           </p>
         </div>
 
-        <div className="founders-grid">
+        <div className={`founders-grid ${members.length === 2 ? 'founders-grid-2' : ''}`}>
           {members.map((member, idx) => (
             <article key={member.id || member.name} className="founder-card">
               {member.imageUrl ? (

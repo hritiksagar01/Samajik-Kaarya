@@ -190,16 +190,6 @@
         "bio": "Supports local registered office coordination, rural welfare engagement, and community help-desk operations across Sant Ravidas Nagar (Bhadohi).",
         "imageUrl": "/images/leader-1.jpeg",
         "imageVerified": true
-      },
-      {
-        "id": "dir-3",
-        "name": "Dheeraj Chauhan",
-        "role": "Director & Subscriber",
-        "din": "DIN: 11945566",
-        "location": "Aligarh, Uttar Pradesh",
-        "bio": "Oversees community mobilization, volunteer networks, and capacity-building programmes across Uttar Pradesh.",
-        "imageUrl": "",
-        "imageVerified": false
       }
     ]
   },
